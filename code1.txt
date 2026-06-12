@@ -1,0 +1,611 @@
+===========================================LAB 2============================================
+-- 1
+SET SERVEROUTPUT ON;
+
+BEGIN
+    FOR i IN 1..50 LOOP
+        IF MOD(i, 2) != 0 THEN
+            DBMS_OUTPUT.PUT_LINE(i);
+        END IF;
+    END LOOP;
+END;
+/
+
+--2
+SET SERVEROUTPUT ON;
+
+BEGIN
+    FOR i IN REVERSE 2..50 LOOP
+        IF MOD(i, 2) = 0 THEN
+            DBMS_OUTPUT.PUT_LINE(i);
+        END IF;
+    END LOOP;
+END;
+/
+
+-- 3
+SET SERVEROUTPUT ON;
+
+DECLARE
+    i NUMBER := 1;
+BEGIN
+    WHILE i <= 10 LOOP
+        DBMS_OUTPUT.PUT_LINE('5 x ' || i || ' = ' || (5*i));
+        i := i + 1;
+    END LOOP;
+END;
+/
+
+--4
+SET SERVEROUTPUT ON;
+
+DECLARE
+    i NUMBER := 1;
+BEGIN
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+        i := i + 1;
+
+        EXIT WHEN i > 5;
+    END LOOP;
+END;
+/
+
+--5
+SET SERVEROUTPUT ON;
+
+DECLARE
+    n NUMBER := 5;   -- Change value here
+    fact NUMBER := 1;
+BEGIN
+    FOR i IN 1..n LOOP
+        fact := fact * i;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Factorial of ' || n || ' = ' || fact);
+END;
+/
+
+--6
+SET SERVEROUTPUT ON;
+
+DECLARE
+    n NUMBER := 10;   -- Change value here
+    sum1 NUMBER := 0;
+BEGIN
+    FOR i IN 1..n LOOP
+        sum1 := sum1 + i;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Sum of first ' || n || ' natural numbers = ' || sum1);
+END;
+/
+
+--7
+SET SERVEROUTPUT ON;
+
+DECLARE
+    a NUMBER := 0;
+    b NUMBER := 1;
+    c NUMBER;
+    limit NUMBER := 50;   -- Change limit here
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(a);
+    DBMS_OUTPUT.PUT_LINE(b);
+
+    LOOP
+        c := a + b;
+
+        EXIT WHEN c > limit;
+
+        DBMS_OUTPUT.PUT_LINE(c);
+
+        a := b;
+        b := c;
+    END LOOP;
+END;
+/
+
+
+
+
+
+
+=======================================================LAB4======================================================
+
+-- STEP 1: Create EMPLOYEES Table
+CREATE TABLE employees (
+    emp_id   NUMBER PRIMARY KEY,
+    ename    VARCHAR2(50),
+    salary   NUMBER,
+    dept     VARCHAR2(50)
+);
+
+-- STEP 2: Insert Sample Data
+INSERT INTO employees VALUES (1, 'Rahul', 25000, 'IT');
+INSERT INTO employees VALUES (2, 'Priya', 40000, 'HR');
+INSERT INTO employees VALUES (3, 'Amit', 32000, 'Finance');
+INSERT INTO employees VALUES (4, 'Sneha', 28000, 'IT');
+INSERT INTO employees VALUES (5, 'Arjun', 50000, 'Management');
+
+COMMIT;
+
+-- STEP 3: Enable Output
+-- Q1
+SET SERVEROUTPUT ON;
+
+DECLARE
+    -- Declare Cursor
+    CURSOR emp_cursor IS
+        SELECT emp_id, ename, salary FROM employees;
+
+    -- Variables to store values
+    v_id     employees.emp_id%TYPE;
+    v_name   employees.ename%TYPE;
+    v_salary employees.salary%TYPE;
+
+BEGIN
+    -- Open Cursor
+    OPEN emp_cursor;
+
+    LOOP
+        -- Fetch row
+        FETCH emp_cursor INTO v_id, v_name, v_salary;
+
+        -- Exit when no more rows
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        -- Display row
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || v_id ||
+            ' Name: ' || v_name ||
+            ' Salary: ' || v_salary
+        );
+    END LOOP;
+
+    -- Close Cursor
+    CLOSE emp_cursor;
+
+END;
+/
+
+-- Q2
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_limit NUMBER := 30000;
+
+    CURSOR emp_cursor IS
+        SELECT emp_id, ename, salary, dept
+        FROM employees
+        WHERE salary > v_limit;
+
+    v_id     employees.emp_id%TYPE;
+    v_name   employees.ename%TYPE;
+    v_salary employees.salary%TYPE;
+    v_dept   employees.dept%TYPE;
+
+BEGIN
+    OPEN emp_cursor;
+
+    LOOP
+        FETCH emp_cursor INTO v_id, v_name, v_salary, v_dept;
+
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || v_id ||
+            ' Name: ' || v_name ||
+            ' Salary: ' || v_salary ||
+            ' Dept: ' || v_dept
+        );
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+END;
+/
+
+
+===================================================LAB5===========================================
+-- STEP 1: Create EMPLOYEES Table
+CREATE TABLE employees (
+    emp_id   NUMBER PRIMARY KEY,
+    ename    VARCHAR2(50),
+    salary   NUMBER,
+    dept     VARCHAR2(50)
+);
+
+-- STEP 2: Insert Sample Data
+INSERT INTO employees VALUES (1, 'Rahul', 25000, 'IT');
+INSERT INTO employees VALUES (2, 'Priya', 40000, 'HR');
+INSERT INTO employees VALUES (3, 'Amit', 32000, 'Finance');
+INSERT INTO employees VALUES (4, 'Sneha', 28000, 'IT');
+INSERT INTO employees VALUES (5, 'Arjun', 50000, 'Management');
+
+COMMIT;
+
+-- STEP 3: Enable Output
+-- Q1
+SET SERVEROUTPUT ON;
+
+DECLARE
+    CURSOR emp_cursor IS
+        SELECT emp_id, ename, salary FROM employees;
+
+    v_id     employees.emp_id%TYPE;
+    v_name   employees.ename%TYPE;
+    v_salary employees.salary%TYPE;
+
+BEGIN
+    OPEN emp_cursor;
+
+    LOOP
+        FETCH emp_cursor INTO v_id, v_name, v_salary;
+
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || v_id ||
+            ', Name: ' || v_name ||
+            ', Salary: ' || v_salary
+        );
+    END LOOP;
+
+    CLOSE emp_cursor;
+END;
+/
+
+
+-- Q2
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_limit NUMBER := 30000;
+
+    CURSOR emp_cursor IS
+        SELECT emp_id, ename, salary, dept
+        FROM employees
+        WHERE salary > v_limit;
+
+    v_id     employees.emp_id%TYPE;
+    v_name   employees.ename%TYPE;
+    v_salary employees.salary%TYPE;
+    v_dept   employees.dept%TYPE;
+
+BEGIN
+    OPEN emp_cursor;
+
+    LOOP
+        FETCH emp_cursor INTO v_id, v_name, v_salary, v_dept;
+
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(
+            v_id || '  ' || v_name || '  ' ||
+            v_salary || '  ' || v_dept
+        );
+    END LOOP;
+
+    CLOSE emp_cursor;
+END;
+/
+
+
+--Q3
+SET SERVEROUTPUT ON;
+
+DECLARE
+    CURSOR emp_cursor IS
+        SELECT emp_id, ename FROM employees;
+
+    v_id   employees.emp_id%TYPE;
+    v_name employees.ename%TYPE;
+
+BEGIN
+    OPEN emp_cursor;
+
+    IF emp_cursor%ISOPEN THEN
+        DBMS_OUTPUT.PUT_LINE('Cursor is OPEN');
+    END IF;
+
+    LOOP
+        FETCH emp_cursor INTO v_id, v_name;
+
+        IF emp_cursor%FOUND THEN
+            DBMS_OUTPUT.PUT_LINE(
+                'Row ' || emp_cursor%ROWCOUNT ||
+                ': ' || v_id || ' ' || v_name
+            );
+        END IF;
+
+        EXIT WHEN emp_cursor%NOTFOUND;
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+    DBMS_OUTPUT.PUT_LINE('Total Rows: ' || emp_cursor%ROWCOUNT);
+
+END;
+/
+
+
+-- Q4
+SET SERVEROUTPUT ON;
+
+BEGIN
+    FOR emp_rec IN (SELECT emp_id, ename, salary FROM employees)
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || emp_rec.emp_id ||
+            ', Name: ' || emp_rec.ename ||
+            ', Bonus: ' || (emp_rec.salary * 0.10)
+        );
+    END LOOP;
+END;
+/
+
+
+-- Q5
+SET SERVEROUTPUT ON;
+
+DECLARE
+    CURSOR emp_cursor IS
+        SELECT emp_id, salary
+        FROM employees
+        FOR UPDATE;
+
+    v_id     employees.emp_id%TYPE;
+    v_salary employees.salary%TYPE;
+
+BEGIN
+    OPEN emp_cursor;
+
+    LOOP
+        FETCH emp_cursor INTO v_id, v_salary;
+
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        UPDATE employees
+        SET salary = v_salary * 1.10
+        WHERE CURRENT OF emp_cursor;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Updated Salary for ID ' || v_id
+        );
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+    COMMIT;
+
+END;
+/
+
+
+-- Check Updated Salaries
+SELECT * FROM employees;
+
+
+
+
+
+=======================================================LAB6==============
+
+-- Step 1: Create Student Table
+CREATE TABLE student (
+    student_id NUMBER PRIMARY KEY,
+    name VARCHAR2(50),
+    course VARCHAR2(30),
+    email VARCHAR2(50),
+    exam_fees NUMBER,
+    hostel_fees NUMBER
+);
+
+-- Step 2: Insert Sample Data
+INSERT INTO student VALUES (101,'Aman','B.Tech','aman@gmail.com',5000,20000);
+INSERT INTO student VALUES (102,'Riya','MCA','riya@gmail.com',6000,18000);
+
+COMMIT;
+
+SELECT * FROM student;
+
+-- 
+--Step 3: Logical Backup (Command Prompt / Terminal)
+
+--Open Command Prompt (not SQL Developer) and run:
+
+--expdp system/password tables=student directory=DATA_PUMP_DIR \
+--dumpfile=student_backup.dmp logfile=student_backup.log
+
+--Step 4: Drop Table (Simulate Data Loss)
+--DROP TABLE student;
+--🔹 Step 5: Restore Using Import
+--
+--In Command Prompt:
+--
+--impdp system/password tables=student directory=DATA_PUMP_DIR \
+--dumpfile=student_backup.dmp logfile=student_restore.log
+--
+--🔹 Step 6: Verify Restore
+--SELECT * FROM student;
+--
+--
+----Data will be restored ✅
+
+-- EXPERIMENT 2: Transaction Control (COMMIT, ROLLBACK, SAVEPOINT)
+UPDATE student
+SET exam_fees = exam_fees - 5000
+WHERE student_id = 101;
+
+COMMIT;
+
+UPDATE student
+SET hostel_fees = hostel_fees - 20000
+WHERE student_id = 102;
+
+ROLLBACK;
+
+
+UPDATE student
+SET exam_fees = exam_fees - 5000
+WHERE student_id = 101;
+
+SAVEPOINT exam_paid;
+
+UPDATE student
+SET hostel_fees = hostel_fees - 20000
+WHERE student_id = 101;
+
+ROLLBACK TO exam_paid;
+
+COMMIT;
+
+
+-- EXPERIMENT 3: SQL Triggers
+CREATE TABLE employee (
+    emp_id NUMBER PRIMARY KEY,
+    name VARCHAR2(50),
+    salary NUMBER
+);
+CREATE TABLE bank_account (
+    acc_no NUMBER PRIMARY KEY,
+    name VARCHAR2(50),
+    balance NUMBER
+);
+CREATE TABLE product (
+    product_id NUMBER PRIMARY KEY,
+    pname VARCHAR2(50),
+    quantity NUMBER
+);
+
+CREATE TABLE sales (
+    sale_id NUMBER PRIMARY KEY,
+    product_id NUMBER,
+    qty NUMBER
+);
+
+
+-- 1. Salary Validation Trigger
+CREATE OR REPLACE TRIGGER salary_check
+BEFORE INSERT OR UPDATE ON employee
+FOR EACH ROW
+BEGIN
+    IF :NEW.salary < 10000 THEN
+        RAISE_APPLICATION_ERROR(-20001,'Salary must be >= 10000');
+    END IF;
+END;
+/
+
+
+--2. Prevent Deletion After Office Hours
+CREATE OR REPLACE TRIGGER prevent_delete
+BEFORE DELETE ON employee
+BEGIN
+    IF TO_CHAR(SYSDATE,'HH24') NOT BETWEEN '09' AND '18' THEN
+        RAISE_APPLICATION_ERROR(-20002,'Deletion not allowed after office hours');
+    END IF;
+END;
+/
+-- 3. Audit Log Trigger
+CREATE TABLE audit_log (
+    user_name VARCHAR2(30),
+    action_date DATE,
+    operation VARCHAR2(10)
+);
+
+CREATE OR REPLACE TRIGGER audit_trigger
+AFTER INSERT OR UPDATE OR DELETE ON student
+BEGIN
+    INSERT INTO audit_log
+    VALUES (USER, SYSDATE, ORA_SYSEVENT);
+END;
+/
+
+-- 4. Compound Trigger
+CREATE OR REPLACE TRIGGER compound_example
+FOR INSERT ON student
+COMPOUND TRIGGER
+
+    BEFORE STATEMENT IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE('Before Insert Statement');
+    END BEFORE STATEMENT;
+
+    AFTER EACH ROW IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE('Inserted ID: ' || :NEW.student_id);
+    END AFTER EACH ROW;
+
+END;
+/
+
+
+-- 5. Bank Withdrawal Limit
+CREATE OR REPLACE TRIGGER withdrawal_limit
+BEFORE UPDATE ON bank_account
+FOR EACH ROW
+BEGIN
+    IF :NEW.balance < 1000 THEN
+        RAISE_APPLICATION_ERROR(-20003,'Minimum balance 1000 required');
+    END IF;
+END;
+/
+
+
+-- 6. Prevent Duplicate Email
+CREATE OR REPLACE TRIGGER email_unique
+BEFORE INSERT ON student
+FOR EACH ROW
+DECLARE
+    v_count NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_count
+    FROM student
+    WHERE email = :NEW.email;
+
+    IF v_count > 0 THEN
+        RAISE_APPLICATION_ERROR(-20004,'Duplicate Email Not Allowed');
+    END IF;
+END;
+/
+
+
+
+-- 7. Login History Trigger
+CREATE TABLE login_history (
+    username VARCHAR2(30),
+    login_time DATE
+);
+
+CREATE OR REPLACE TRIGGER login_trigger
+AFTER LOGON ON DATABASE
+BEGIN
+    INSERT INTO login_history
+    VALUES (USER, SYSDATE);
+END;
+/
+
+
+--8. Automatic Stock Update
+CREATE OR REPLACE TRIGGER stock_update
+AFTER INSERT ON sales
+FOR EACH ROW
+BEGIN
+    UPDATE product
+    SET quantity = quantity - :NEW.qty
+    WHERE product_id = :NEW.product_id;
+END;
+/
+
+
+-- 9. Security Trigger (Only ADMIN)
+CREATE OR REPLACE TRIGGER security_trigger
+BEFORE UPDATE ON student
+BEGIN
+    IF USER <> 'ADMIN' THEN
+        RAISE_APPLICATION_ERROR(-20005,'Only ADMIN can update');
+    END IF;
+END;
+/
+

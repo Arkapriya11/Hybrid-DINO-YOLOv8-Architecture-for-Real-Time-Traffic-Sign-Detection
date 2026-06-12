@@ -1,0 +1,43 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+
+.ipynb_checkpoints/
+
+*.log
+
+output.png
+output1.png
+output2.png
+Traff/data/
+Traff2/data/
+Traff3/data/
+
+*.pt
+*.pth
+*.weights
+
+runs/
+# Python virtual environments
+yolov8_env/
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Training outputs
+runs/
+
+# Models
+*.pt
+*.pth
+*.weights
+Self-Driving Cars.v6-version-4-prescan-416x416.yolov8/
